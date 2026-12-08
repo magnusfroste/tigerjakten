@@ -126,3 +126,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .bubbla { font-size: 16px; }
   .lektion p { font-size: 17px; }
 }
+
+/* ---------- Kotten's corner ----------
+   On skolappar.org Kotten, Skolappar's home button, floats at the top left. The 80 × 80 px there
+   (inside the safe edges) stay empty on every screen: top rows are at least 80 px tall and start
+   88 px in, screens without a top row start 80 px down. */
+#start { padding-top: 70px; }
+.topp { min-height: 80px; padding-left: 80px; }
+.slutkort, .reglerkort { padding-top: 80px; }
