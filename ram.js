@@ -142,7 +142,8 @@
           '<button class="stor tva" data-g="val-tva"><span class="ik">3</span>Två spelare</button>' +
         '</div>' +
         '<details class="vuxen"><summary>För dig som är vuxen</summary>' + S.vuxen +
-          '<p><a href="larare.html">Lärarsida: regler, Lgr22 och källor</a></p></details>' +
+          '<p><a href="larare.html">Lärarsida: regler, Lgr22 och källor</a></p>' +
+          '<p><a href="https://www.skolappar.org/app/tigerjakten">Mer om appen på Skolappar</a></p></details>' +
         '<footer class="fot">Version 1 · uppdaterad 2026-12-08</footer>' +
       '</section>' +
       '<section id="varld" class="skarm" hidden>' + varldHtml(k) + '</section>' +
