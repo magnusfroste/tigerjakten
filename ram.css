@@ -1,0 +1,128 @@
+/* ram.css – Världens spel: the shared look (the same file in each app).
+   Each app sets its own colours in index.html (:root variables). */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+#app { height: 100%; }
+.skarm {
+  position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden;
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  -webkit-user-select: none; user-select: none;
+}
+#start { max-width: 760px; margin: 0 auto; }
+.hero { display: flex; align-items: center; gap: 14px; margin: 6px 0 12px; }
+.hero h1 { font-size: clamp(30px, 6vw, 46px); margin: 0; line-height: 1.05; }
+.serie { margin: 0; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 700; }
+.under { margin: 4px 0 0; color: var(--dim); font-size: 17px; }
+.kotten-stor { flex: none; }
+.kort-karta {
+  display: block; width: 100%; padding: 8px; border: 0; border-radius: 20px; text-align: left;
+  background: var(--panel); box-shadow: 0 3px 0 rgba(0,0,0,.08);
+}
+.karta { display: block; width: 100%; height: auto; border-radius: 12px; }
+.kk-text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 6px 2px; font-size: 17px; }
+.kk-text span { color: var(--dim); }
+.knappar { display: grid; gap: 12px; margin: 16px 0; }
+@media (min-width: 640px) { .knappar { grid-template-columns: repeat(3, 1fr); } }
+.stor {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 64px; padding: 12px 20px; border: 0; border-radius: 18px;
+  font-size: 21px; font-weight: 800; color: #fff; background: var(--lar);
+  box-shadow: 0 4px 0 rgba(0,0,0,.18);
+}
+.stor:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.stor.kotten { background: var(--kotten); }
+.stor.tva { background: var(--tva); }
+.stor.lar { background: var(--lar); }
+.ik { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.25); font-size: 18px; }
+.vuxen { background: var(--panel); border-radius: 16px; padding: 12px 16px; margin: 8px 0; font-size: 16px; line-height: 1.5; -webkit-user-select: text; user-select: text; }
+.vuxen summary { font-weight: 800; cursor: pointer; min-height: 32px; }
+.vuxen a { color: var(--ink); font-weight: 700; }
+.fot { text-align: center; color: var(--dim); font-size: 14px; padding: 10px 0 4px; }
+
+/* top bar */
+.topp { display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.topp .tur { flex: 1; text-align: center; font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.liten {
+  min-height: 46px; min-width: 46px; padding: 6px 14px; border: 0; border-radius: 14px;
+  background: var(--panel); font-weight: 800; font-size: 17px; box-shadow: 0 2px 0 rgba(0,0,0,.1);
+}
+.liten.rund { border-radius: 50%; padding: 0; width: 46px; }
+.prick { width: 18px; height: 18px; border-radius: 50%; display: inline-block; border: 2px solid rgba(0,0,0,.25); }
+.prick.p0 { background: var(--sida0); } .prick.p1 { background: var(--sida1); }
+
+/* reading screens */
+.las { max-width: 760px; margin: 0 auto; padding-bottom: 20px; }
+.block { background: var(--panel); border-radius: 18px; padding: 14px 16px; margin: 12px 0; line-height: 1.5; font-size: 17px; -webkit-user-select: text; user-select: text; }
+.block h2 { margin: 0 0 8px; font-size: 20px; }
+.block p { margin: 6px 0; }
+.stort { font-size: 19px; }
+.tidslinje { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
+.visste li { margin: 6px 0; }
+.ordet { font-size: 28px; font-weight: 800; }
+.skrift { font-size: 22px; color: var(--dim); }
+.osaker { border: 3px dashed #c98a1a; }
+.marke { display: inline-block; background: #f5cf6e; color: #4a3200; font-weight: 800; padding: 4px 12px; border-radius: 999px; font-size: 15px; }
+.rad { display: flex; flex-wrap: wrap; gap: 10px; }
+.valknapp {
+  flex: 1 1 140px; min-height: 64px; border: 3px solid transparent; border-radius: 16px; padding: 10px 12px;
+  background: var(--bg); display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 800; font-size: 18px;
+}
+.valknapp small { font-weight: 400; font-size: 14px; color: var(--dim); text-align: center; }
+.valknapp.pa { border-color: var(--kotten); background: #fff; }
+.valknapp svg { width: 44px; height: 44px; }
+.go { width: 100%; margin-top: 6px; }
+
+/* game screen */
+#spel { display: flex; flex-direction: column; overflow: hidden; }
+.yta { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 6px; }
+.yta.liggande { flex-direction: row; align-items: flex-start; justify-content: center; gap: 16px; }
+.bradet { flex: none; touch-action: none; }
+.brade { width: 100%; height: 100%; display: block; }
+.panel { width: 100%; max-width: 560px; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.yta.liggande .panel { width: auto; flex: 0 1 340px; max-height: 100%; }
+.prat { display: flex; align-items: center; gap: 10px; }
+.kotten-liten { flex: none; }
+.bubbla { flex: 1; margin: 0; background: #fff; border-radius: 16px; padding: 10px 14px; font-size: 18px; font-weight: 700; min-height: 46px; position: relative; }
+.info { display: flex; flex-wrap: wrap; gap: 6px; }
+.irad { background: var(--panel); border-radius: 12px; padding: 6px 12px; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+.lektion h2 { margin: 2px 0 4px; font-size: 20px; }
+.lektion p { margin: 0 0 10px; font-size: 18px; line-height: 1.45; }
+.lektion .stor { margin-right: 8px; }
+.lektion:empty { display: none; }
+.lektion { background: var(--panel); border-radius: 16px; padding: 12px 14px; }
+
+/* board layers */
+.lager-tryck circle { cursor: pointer; }
+.senast { fill: var(--senast); }
+.vald { fill: none; stroke: var(--valt); stroke-width: 4; }
+.mal { fill: var(--valt); opacity: .75; pointer-events: none; animation: puls 1.2s ease-in-out infinite; }
+.ledtrad { fill: none; stroke: #f2b705; stroke-width: 5; stroke-dasharray: 8 6; animation: puls 1s ease-in-out infinite; pointer-events: none; }
+.kan { filter: drop-shadow(0 0 3px var(--valt)); }
+.spoke { animation: bort .6s ease-out forwards; pointer-events: none; }
+@keyframes puls { 50% { opacity: .35; } }
+@keyframes bort { to { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; } }
+
+/* cards over the game */
+.slutkort, .reglerkort { position: absolute; inset: 0; background: rgba(40,30,20,.45); display: grid; place-items: center; padding: 16px; z-index: 5; }
+.ruta { background: var(--bg); border-radius: 22px; padding: 18px 20px; max-width: 520px; width: 100%; max-height: 100%; overflow-y: auto; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.ruta h2 { margin: 6px 0; font-size: 26px; }
+.ruta p { font-size: 18px; line-height: 1.45; }
+.ruta ul { text-align: left; font-size: 17px; line-height: 1.45; padding-left: 22px; }
+.ruta li { margin: 6px 0; }
+.ruta .rad { justify-content: center; margin-top: 8px; }
+.ruta .stor { flex: 1 1 140px; }
+.visste-litet { background: var(--panel); border-radius: 14px; padding: 10px 12px; text-align: left; font-size: 16px; line-height: 1.45; }
+@media (max-width: 420px) {
+  .stor { font-size: 19px; min-height: 58px; padding: 10px 14px; }
+  .liten { font-size: 15px; padding: 6px 10px; }
+  .topp .tur { font-size: 16px; }
+  .bubbla { font-size: 16px; }
+  .lektion p { font-size: 17px; }
+}
